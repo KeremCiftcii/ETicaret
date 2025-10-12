@@ -1,0 +1,241 @@
+@model ETicaret.Web.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg="~/img/breadcrumb.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb__text">
+                    <h2>Kayıt Ol</h2>
+                    <div class="breadcrumb__option">
+                        <a href="/">Ana Sayfa</a>
+                        <span>Kayıt Ol</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+
+<!-- Register Section Begin -->
+<section class="register spad">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="register__form modern-form">
+                    <div class="form-header text-center mb-5">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 class="form-title">Hesap Oluştur</h3>
+                        <p class="form-subtitle">E-ticaret dünyasına hoş geldiniz!</p>
+                    </div>
+                    
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger fade-in">
+                            <div asp-validation-summary="All" class="text-danger"></div>
+                        </div>
+                    }
+                    
+                    @if (ViewBag.SuccessMessage != null)
+                    {
+                        <div class="alert alert-success fade-in">
+                            @ViewBag.SuccessMessage
+                        </div>
+                    }
+                    
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger fade-in">
+                            @ViewBag.ErrorMessage
+                        </div>
+                    }
+
+                    <form asp-action="Register" method="post" class="needs-validation" novalidate>
+                        <div class="form-section">
+                            <h4 class="section-title">
+                                <i class="fas fa-user"></i>
+                                Kişisel Bilgiler
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="input-group floating">
+                                        <input asp-for="FirstName" type="text" class="form-control" placeholder=" " required>
+                                        <label asp-for="FirstName" class="floating-label">Ad</label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <span asp-validation-for="FirstName" class="validation-error"></span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group floating">
+                                        <input asp-for="LastName" type="text" class="form-control" placeholder=" " required>
+                                        <label asp-for="LastName" class="floating-label">Soyad</label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <span asp-validation-for="LastName" class="validation-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="section-title">
+                                <i class="fas fa-envelope"></i>
+                                İletişim Bilgileri
+                            </h4>
+                            
+                            <div class="input-group floating">
+                                <input asp-for="Email" type="email" class="form-control" placeholder=" " required>
+                                <label asp-for="Email" class="floating-label">E-posta Adresi</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <span asp-validation-for="Email" class="validation-error"></span>
+                            </div>
+                            
+                            <div class="input-group floating">
+                                <input asp-for="Phone" type="tel" class="form-control" placeholder=" ">
+                                <label asp-for="Phone" class="floating-label">Telefon Numarası</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <span asp-validation-for="Phone" class="validation-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="section-title">
+                                <i class="fas fa-lock"></i>
+                                Güvenlik
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="input-group floating">
+                                        <input asp-for="Password" type="password" class="form-control" placeholder=" " required>
+                                        <label asp-for="Password" class="floating-label">Şifre</label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                        <div class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <span asp-validation-for="Password" class="validation-error"></span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group floating">
+                                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder=" " required>
+                                        <label asp-for="ConfirmPassword" class="floating-label">Şifre Tekrar</label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                        <div class="password-toggle">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <span asp-validation-for="ConfirmPassword" class="validation-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="section-title">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Adres Bilgileri
+                            </h4>
+                            
+                            <div class="input-group floating">
+                                <textarea asp-for="Address" class="form-control" placeholder=" " rows="3"></textarea>
+                                <label asp-for="Address" class="floating-label">Adres</label>
+                                <div class="input-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <span asp-validation-for="Address" class="validation-error"></span>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <div class="input-group floating">
+                                        <input asp-for="City" type="text" class="form-control" placeholder=" ">
+                                        <label asp-for="City" class="floating-label">Şehir</label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-city"></i>
+                                        </div>
+                                        <span asp-validation-for="City" class="validation-error"></span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="input-group floating">
+                                        <input asp-for="Country" type="text" class="form-control" placeholder=" ">
+                                        <label asp-for="Country" class="floating-label">Ülke</label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-flag"></i>
+                                        </div>
+                                        <span asp-validation-for="Country" class="validation-error"></span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="input-group floating">
+                                        <input asp-for="PostalCode" type="text" class="form-control" placeholder=" ">
+                                        <label asp-for="PostalCode" class="floating-label">Posta Kodu</label>
+                                        <div class="input-icon">
+                                            <i class="fas fa-mail-bulk"></i>
+                                        </div>
+                                        <span asp-validation-for="PostalCode" class="validation-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="terms-checkbox">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" asp-for="AgreeToTerms" required>
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">
+                                        <a href="/Home/AboutUs" target="_blank" class="terms-link">Kullanım şartlarını</a> kabul ediyorum
+                                    </span>
+                                </label>
+                                <span asp-validation-for="AgreeToTerms" class="validation-error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">
+                                <span class="btn-text">Kayıt Ol</span>
+                                <span class="btn-icon">
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="form-footer text-center">
+                        <p class="login-link">
+                            Zaten hesabınız var mı? 
+                            <a href="/Auth/Login" class="link-animated">
+                                <span>Giriş Yap</span>
+                                <i class="fas fa-sign-in-alt"></i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Register Section End -->
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

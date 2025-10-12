@@ -1,0 +1,116 @@
+@model ETicaret.Web.ViewModels.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="hero-section text-center py-5 mb-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-white mb-4">E-Ticaret'e Hoş Geldiniz</h1>
+            <p class="lead text-white-50 mb-4">En kaliteli ürünleri en uygun fiyatlarla bulabileceğiniz platform</p>
+            <a href="@Url.Action("Listing", "Home")" class="btn btn-primary btn-lg">Alışverişe Başla</a>
+        </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    @if (Model.FeaturedProducts.Any())
+    {
+        <div class="container mb-5">
+            <h2 class="text-center mb-4">Öne Çıkan Ürünler</h2>
+            <div class="row">
+                @foreach (var product in Model.FeaturedProducts)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <div class="card h-100 product-card">
+                            @if (product.Images.Any())
+                            {
+                                <img src="@product.Images.First().Url" class="card-img-top" alt="@product.Name" style="height: 200px; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="fas fa-image text-muted fa-3x"></i>
+                                </div>
+                            }
+                            <div class="card-body">
+                                <h5 class="card-title">@product.Name</h5>
+                                <p class="card-text text-muted">@product.Category?.Name</p>
+                                <p class="card-text fw-bold text-primary">@product.Price.ToString("C")</p>
+                                <a href="@Url.Action("ProductDetail", "Home", new { categoryName = product.Category?.Name, title = product.Name, id = product.Id })" class="btn btn-outline-primary btn-sm">Detayları Gör</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Categories Section -->
+    @if (Model.Categories.Any())
+    {
+        <div class="container mb-5">
+            <h2 class="text-center mb-4">Kategoriler</h2>
+            <div class="row">
+                @foreach (var category in Model.Categories)
+                {
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-3">
+                        <a href="@Url.Action("Listing", "Home", new { category = category.Name })" class="text-decoration-none">
+                            <div class="category-card text-center p-3 rounded" style="background-color: @category.Color; color: white;">
+                                <i class="@category.IconCssClass fa-2x mb-2"></i>
+                                <h6 class="mb-0">@category.Name</h6>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- About Section -->
+    <div class="container mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2>Neden Biz?</h2>
+                <p class="lead">Güvenilir, hızlı ve kaliteli alışveriş deneyimi için buradayız.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Güvenli ödeme</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Hızlı teslimat</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Kaliteli ürünler</li>
+                    <li><i class="fas fa-check text-success me-2"></i>7/24 müşteri desteği</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <img src="https://via.placeholder.com/500x300" alt="E-Ticaret" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+    }
+
+    .product-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: 1px solid #e9ecef;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .category-card {
+        transition: transform 0.2s;
+        cursor: pointer;
+    }
+
+    .category-card:hover {
+        transform: scale(1.05);
+    }
+</style>
